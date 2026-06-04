@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Fav Cousin! 💖</title>
+    <style>
+        body {
+            background-color: #ffc0cb;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .page {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 85%;
+            max-width: 450px;
+            position: relative;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 1.8rem;
+            margin-bottom: 0.7rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.5;
+            margin: 0.8rem 0;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 15px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: #ff85a2;
+            color: white;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #ff4f7d;
+        }
+
+        #yesBtn {
+            background-color: #4caf50;
+            font-size: 1.2rem;
+            padding: 15px 30px;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            position: absolute;
+            transition: none;
+        }
+
+        .emoji-rain {
+            position: absolute;
+            top: -50px;
+            animation: fall 3s linear infinite;
+            font-size: 2rem;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="my_song1.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="pop" src="pop.mp3"></audio>
+    <audio id="cheer" src="cheer.mp3"></audio>
+    <audio id="whoosh" src="whoosh.mp3"></audio>
+
+    <div id="page1" class="page active">
+        <h1>Guess What? ✨</h1>
+        <p>Sab kehte hain tum sabse zyada favourite kiski ho?</p>
+        <div class="btn-grid">
+            <button onclick="startMusic(); playSound('pop'); nextPage(2)">Bua Ka! 🎀</button>
+            <button onclick="startMusic(); playSound('pop'); nextPage(2)">Mausi Ka! 🍭</button>
+            <button onclick="startMusic(); playSound('pop'); nextPage(2)">Mama Ka! 🧸</button>
+            <button onclick="startMusic(); playSound('pop'); nextPage(2)">Aunty Ka! 🌸</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <h1>But actually... 🤔</h1>
+        <p>You are actually <b>MY</b> favourite! But tell me honestly...</p>
+        <p>Are you the cutest person in the world? 🌎💖</p>
+        <div style="margin-top: 50px; display: flex; justify-content: center; gap: 20px;">
+            <button id="yesBtn" onclick="playSound('cheer'); nextPage(3)">YES! 😍</button>
+            <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">NO 😜</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <h1>Hehe, Correct! 🎉</h1>
+        <p>Cousins by blood, besties by choice! 💖</p>
+        <p>Keep being awesome and irritating me forever. Love you! 🍬✨</p>
+        <button onclick="location.reload()">Reset 🔄</button>
+    </div>
+
+    <script>
+        function startMusic() {
+            const bgMusic = document.getElementById('bgMusic');
+            if (bgMusic.paused) {
+                bgMusic.play();
+            }
+        }
+
+        function playSound(id) {
+            const sound = document.getElementById(id);
+            if (!sound) return;
+            sound.currentTime = 0;
+            sound.play();
+        }
+
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach((page) => {
+                page.classList.remove('active');
+            });
+            const next = document.getElementById('page' + num);
+            if (next) next.classList.add('active');
+            if (num === 3) startEmojiRain();
+        }
+
+        function moveNo() {
+            playSound('whoosh');
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.clientWidth - 50);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight - 50);
+            btn.style.left = `${x}px`;
+            btn.style.top = `${y}px`;
+        }
+
+        function startEmojiRain() {
+            const emojis = ['💖', '✨', '🌸', '🍭', '🎈', '🧸'];
+            const interval = setInterval(() => {
+                const e = document.createElement('div');
+                e.className = 'emoji-rain';
+                e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                e.style.left = `${Math.random() * 100}vw`;
+                e.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                document.body.appendChild(e);
+                setTimeout(() => e.remove(), 4000);
+            }, 250);
+
+            setTimeout(() => clearInterval(interval), 5000);
+        }
+    </script>
+</body>
+</html>

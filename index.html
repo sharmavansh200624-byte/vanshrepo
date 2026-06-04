@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Bird Custom</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="game-panel">
+      <h1>Flappy Bird Custom</h1>
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="480" height="640"></canvas>
+      </div>
+      <div class="controls">
+        <button id="startBtn">Start Game</button>
+        <button id="resetBtn">Reset</button>
+        <p class="status" id="gameStatus">Press Start to play</p>
+      </div>
+    </div>
+
+    <div class="customizer">
+      <h2>Customize Assets</h2>
+      <div class="custom-input">
+        <label for="birdImageInput">Bird Image</label>
+        <input type="file" id="birdImageInput" accept="image/*" />
+      </div>
+      <div class="custom-input">
+        <label for="pillarImageInput">Pillar Image</label>
+        <input type="file" id="pillarImageInput" accept="image/*" />
+      </div>
+      <div class="custom-input">
+        <label for="startSoundInput">Start Sound</label>
+        <input type="file" id="startSoundInput" accept="audio/*" />
+      </div>
+      <div class="custom-input">
+        <label for="gameOverSoundInput">Game Over Sound</label>
+        <input type="file" id="gameOverSoundInput" accept="audio/*" />
+      </div>
+      <div class="custom-input">
+        <label for="bgColorInput">Background Color</label>
+        <input type="color" id="bgColorInput" value="#6ec6ff" />
+      </div>
+      <p class="hint">Use the file inputs to customize the bird, pillars, start sound, and game over sound.</p>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
